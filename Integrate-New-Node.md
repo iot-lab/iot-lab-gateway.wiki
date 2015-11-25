@@ -225,9 +225,9 @@ When developing your implementation, you should verify that all unittests keep p
 
     tox
 
->You need an up to date `tox` version. I recommend installing it with pip
+> You need an up to date `tox` version. I recommend installing it with pip
 >
->    sudo -H pip install --upgrade tox
+>     sudo -H pip install --upgrade tox
 
 ### Integration tests ###
 
@@ -237,7 +237,7 @@ To run the integration/system tests directly on the board, including the autotes
 
 > It requires also quite up to date fabric version, I'm running `fabric 1.10.2` with `paramiko 1.15.2`
 >
->    sudo -H pip install --upgrade fabric
+>     sudo -H pip install --upgrade fabric
 
 
 Annexe
