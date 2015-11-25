@@ -214,11 +214,30 @@ This test ensure that your open-node is answers on the serial.
 
 To inform the application what kind of command your autotest firmware
 can handle, you must write the name of the test in the list
-`AUTOTEST_AVAILABLE` as shown in the template file. When developing your
-implementation, it’s possible to launch all the tests (and also the
-autotest) using the following command :
+`AUTOTEST_AVAILABLE` as shown in the template file.
+
+Testing your implementation
+---------------------------
+
+### Unittests ###
+
+When developing your implementation, you should verify that all unittests keep passing on your computer by running
+
+    tox
+
+>You need an up to date `tox` version. I recommend installing it with pip
+>
+>    sudo -H pip install --upgrade tox
+
+### Integration tests ###
+
+To run the integration/system tests directly on the board, including the autotest use the following command:
 
     fab -f tests_utils/integration_fabfile.py python_test -H adress-of-your-node
+
+> It requires also quite up to date fabric version, I'm running `fabric 1.10.2` with `paramiko 1.15.2`
+>
+>    sudo -H pip install --upgrade fabric
 
 
 Annexe
