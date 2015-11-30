@@ -2,32 +2,24 @@ Introduction
 ============
 
 The Iot-LAB experimental platform allow users to conduct remote
-experiments on wireless sensor board (such as an arduino board with an
+experiments on wireless sensor board (such as an Arduino board with an
 Xbee module). For this purpose,a board called *open-node*, can be
-connected to the IoT-LAB gateway, via the usb port.Bellow, the picture
+connected to the IoT-LAB gateway, via the usb port. Bellow, the picture
 of an open-node connected to a gateway.
 
 ![Gateway and wireless sensor board (e.g. Fox node)](gateway.jpg)
 
-On the linux distribution installed on the gateway, a Python module
-running provides a REST API able to receive remote commands to manage
-the open-node. The gateway can perform open-node commands like flashing
-a firmware in the open-node or starting his power supply on. This
-document show how to integrate a new open-node in the Iot-Lab
-platform.This integration is based on a plugin system provides by the
-Python module.
+On the linux distribution installed on the gateway, runs a Python module providing a REST API for open-node management. The gateway can perform open-node commands like flashing a firmware or switch on his power supply. This document shows how to integrate a new open-node in the Iot-Lab platform. This integration is based on a plugin system provided by the Python module.
 
 Requirement
 ===========
 
-Your node must be powered by USB.You must have developed at least two
-firmwares for your node : an autotest firmware and an idle firmware
-(describe in section bellow).
+Your node must be powered by USB. You must have developed at least two firmwares for your node: an autotest firmware and an idle firmware (described bellow).
 
 Adding a new open-node
 ======================
 
-You can get the Python module code by cloning the git repository :
+You can get the Python module code by cloning the git repository:
 
     $ git clone git@github.com:iot-lab/iot-lab-gateway.git
 
@@ -43,7 +35,7 @@ This section present the module architecture.
         |   +-rest-server.py ........... The API entry point
         |   +-common.py
         |   +-gateway_manager.py
-        |   +-autotest/...............................Directory for all the autotests
+        |   +-autotest/............................... Directory for all the autotests
         |   +-utils/.. Contains script for serial operation such as serial redirection or programmer
         |   |   |
         |   |   +-----avrdude.py
@@ -71,17 +63,7 @@ This section present the module architecture.
                 +-----a8.rules
 
 
-Between two plugs, the name of the device as detected by the embedded
-linux running on the gateway can change : for example, an unique device
-can be succesively detected as ttyUSB0 and then as ttyUSB1.As it is
-essential to have a fixed name for your device, you have to write a udev
-rules specific for your device.To do such a thing, you must create a
-file named `your_node.rules` (with `your_node` the name of your
-node).Using the command udevadm, you have to retrieve some information
-to identify your node such as the serial id, the id vendor or the id
-product. You must set a name for the device and set the right group
-(dialout) and the right mode (664). The convention is to name device
-`ttyON_NODENAME`. Bellow the example of the udev rule for the node M3 :
+Between two plugs, the name of the device as detected by the embedded linux running on the gateway can change: for example, an unique device can be succesively detected as ttyUSB0 and then as ttyUSB1. As it is essential to have a fixed name for your device, you have to write a udev rules specific for your device. To do such a thing, you must create a file named `your_node.rules` (with `your_node` the name of your node). Using the command `udevadm`, you have to retrieve some information to identify your node such as the serial id, the vendor id or the product id. You must set a name for the device and set the right group (dialout) and the right mode (664). The convention is to name device `ttyON_NODENAME`. Bellow the example of the udev rule for the node M3 :
 
     SUBSYSTEM=="tty", SUBSYSTEMS=="usb", ENV{ID_SERIAL}=="IoT-LAB_M3",
     ENV{ID_USB_INTERFACE_NUM}=="01",  SYMLINK+="ttyON_M3"
