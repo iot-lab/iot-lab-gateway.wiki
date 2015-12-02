@@ -76,10 +76,9 @@ Plugin integration
 
 ### Naming convention
 
-As said previously, the application is based on a system of plugin : if
+As said previously, the application is based on a system of plugin: if
 you want to add a node, you just have to write a specific file to
-interface with the application.When the application is launched, the
-gateway take the name of your node located in the file
+interface with the application. When the application is launched, it reads the name of your open node located in the file
 
     /var/local/config/board_type
 
@@ -87,51 +86,46 @@ and then will use the class named Node{nameofyournode} located in
 
     gateway-code/open_node/node_{nameofyournode}.py
 
-to manage the expreriment. For example, if the name smt32nucleo is
-register on the gateway, the class used by the gateway will be
+to manage the expreriment.
 
-    NodeStm32nucleo
+For example, if `smt32nucleo` is registered on the gateway, the class used by the gateway will be `NodeStm32nucleo`, declared in the file `gateway-code/open_node/node_stm32nucleo.py`.
 
-in the file
-
-    gateway-code/open_node/node_stm32nucleo.py
-
-If the name of your class or of your file not right formatted, an
-explicit error will be raised at the launch of the application.
+If the name of your class or if your file is not right formatted, an
+explicit error will be raised at the launching of the application.
 
 ### Interfacing the python code
 
 During the experiment and the tests, the application use several
-attributes located in your class. This attributes are the characteristic
+attributes located in your class. Those attributes are the characteristics
 of your node and we can find for example, the name of your device as
-chosen in the udev rules (e.g. TTY); the baudrate which allow the
-communication between the gateway and your node (e.g. BAUDRATE).The list
+chosen in the udev rules (e.g. TTY); the baudrate which allows the
+communication between the gateway and your node (e.g. BAUDRATE). The list
 of the mandatory attributes are present in the template file in the
 annex. These attribute are required by the gateway for a good
-working.You can add your own attribute if needed by your class.
+working. You can add your own attribute if needed by your class.
 
-The API provide services. These services are loaded dynamically,
-regarding what your open-node allow to do. These services are based on
-method implemented in your file : if the API need a specific method to
+The API provides services. These services are loaded dynamically,
+regarding what your open-node allows to do. These services are based on
+method implemented in your file: if the API need a specific method to
 create a service, the gateway-code will check if your class implement
 this method. If it doesn’t, the service will not be available.
 
-Some service are always available such as the start and stop of an experiment.
-The method required by these service are mandatory and are the folowing:
+Some services are always available, such as the start and stop of an experiment.
+The methods required by these services are mandatory and are the following:
 
-+ `setup`: Perform all the action required to properly start an experiment.
-+ `teardown`: Perform all the action required to properly stop an experiment.
++ `setup`: Perform all the actions required to properly start an experiment.
++ `teardown`: Perform all the actions required to properly stop an experiment.
 + `flash`: Flash a firmware on the open-node.
 
-Others methods are optional and only be implemented if you node supports them.
-The corresponding service will be available. These functions are the following:
+Other services will be available if the corresponding methods are implemented.
+These methods are the following:
 
-+ `reset`
-+ `debug_start`
-+ `debug_stop`
++ `reset`: Reset the open-node.
++ `debug_start`: Start the open-node debugger.
++ `debug_stop`: Stop the open-node debugger.
 
-A template file given in annex gather all the functions which interface
-with the code of the gateway.Here is a simple illustration of the
+The template file, given in annex, gathers all the functions which interfaces
+with the code of the gateway. Here is a simple illustration of the
 execution of the start of the `start_exp` command.
 
 ![Command execution diagram](diag.jpg)
