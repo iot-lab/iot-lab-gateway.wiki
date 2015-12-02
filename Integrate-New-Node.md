@@ -153,33 +153,31 @@ Writing firmwares
 -----------------
 
 To add your code in the IoT-Lab platform, you must have writen two
-firmware. These firmwares must be put in the `gateway_code/static/` folder
+firmwares. These firmwares must be put in the `gateway_code/static/` folder
 as shown by the directory architecture.
 
 ### Idle firmware
 
 The idle firmware, must be a program with a consumption as low as
 possible (no led blinking, and no infinite loop). This firmware is
-flashed on the open node when no experiment are running.
+flashed on the open node when no experiment is running.
 
 ### Autotest firmware
 
 The autotest firmware is used during the testing phase. IotLAB-platform
-allow you to perform autotests for your device. It could be useful to
+allows you to perform autotests for your device. It could be useful to
 see if the sensor on your node are still alive and send valid
-datas.During the testing phase, the gateway will flash the autotest
+data. During the testing phase, the gateway will flash the autotest
 firmware on the open-node and will then send some commands to the
-open-node. The gateway will expect the open-node to answer these
-command. For example, if your node embeds a light sensor, the gateway
-will send the following command on the serial port : `get_light`. Your
+open-node. For example, if your node embeds a light sensor, the gateway
+will send the following command on the serial port: `get_light`. Your
 autotest firmware will receive this order, ask to the light sensor a
-measure and then send back to the gateway :
-`ACK get_light <value_of_measure> lux`. Thanks to this, the gateway will
-know that the light sensor on your open-node works. A annex
+measure and then send back to the gateway: `ACK get_light <value_of_measure> lux`. Thanks to this, the gateway will
+know that the light sensor on your open-node works. An annex
 file gather all the autotest command which can be send by the gateway.
-In all these test, one is mandatory: `echo`.
+Among all these tests, one is mandatory: `echo`.
 
-This test ensure that your open-node is answers on the serial.
+This test ensures that your open-node is answering on the serial.
 `echo` command must behave as described bellow:
 
     Gateway message : 'echo HELLO WORLD'
@@ -195,17 +193,15 @@ can handle, you must write the name of the test in the list
 Testing your implementation
 ---------------------------
 
-### Unittests ###
+### Unit tests
 
-When developing your implementation, you should verify that all unittests keep passing on your computer by running
-
-    tox
+When developing your implementation, you should verify that all unit tests pass on your computer by running `tox`.
 
 > You need an up to date `tox` version. I recommend installing it with pip
 >
 >     sudo -H pip install --upgrade tox
 
-### Integration tests ###
+### Integration tests
 
 To run the integration/system tests directly on the board, including the autotest use the following command:
 
@@ -223,7 +219,7 @@ template file
 -------------
 
 Bellow you can find a template file which interface with the gateway
-application with proper comment, free to you to use it and modify it :
+application with proper comment, free to you to use it and modify it:
 
     # -*- coding:utf-8 -*-
     """ Blank file for the implemention of an open-node called Nodename """
@@ -298,7 +294,7 @@ application with proper comment, free to you to use it and modify it :
 Autotests available
 -------------------
 
-Bellow you will find command that can be sent by the gateway during the
+Bellow you will find commands that can be sent by the gateway during the
 tests and the corresponding format of the return expected.
 
 
