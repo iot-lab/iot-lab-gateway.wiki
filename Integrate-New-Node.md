@@ -126,23 +126,23 @@ These methods are the following:
 
 The template file, given in annex, gathers all the functions which interfaces
 with the code of the gateway. Here is a simple illustration of the
-execution of the start of the `start_exp` command.
+execution of the `start_exp` command.
 
 ![Command execution diagram](diag.jpg)
 
-Do not hesitate to watch the others implementation of open node to have
-a better idea of what the application expect.
+Do not hesitate to watch the other implementations of open nodes to have
+a better idea of what the application expects.
 
 ### Errors and return values
 
-When one of the function describe above terminate with a success, the
+When one of the function described above terminates with a success, the
 return value must be 0. When the return value is different from 0, the
 application know that something gone wrong. Except status, all the method
 in the template file return an error.
 
 ### Flashing the open node
 
-Some method such as `reset`, `flash` or `debug_start`, need to interact
+Some methods such as `reset`, `flash` or `debug_start`, need to interact
 with the serial port of the open node. To do this, you will have to use
 a programmer software and write code to interact with it. `Openocd` and
 `Avrdude` are already available but maybe you will need to use another
@@ -153,7 +153,7 @@ Writing firmwares
 -----------------
 
 To add your code in the IoT-Lab platform, you must have writen two
-firmware. These firmware must be put in the `gateway_code/static/` folder
+firmware. These firmwares must be put in the `gateway_code/static/` folder
 as shown by the directory architecture.
 
 ### Idle firmware
