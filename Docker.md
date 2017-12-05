@@ -83,28 +83,6 @@ This will start the command `tox` inside the docker container
 
 You should share the current working directory with 
 
-Local integration tests
-=======================
-
-This is useful when developing support for new custom nodes, in that case you want to have your node plugged on your host computer, and share it with the container. Then you also run `tox` inside that container, this will do autotesting on the communication between the gateway code and the open node (flashing the autotest firmware, verifying responses on the serial port, etc)
-
-Build the base image and the tests images
-
-    docker build -t iot-lab-gateway .
-    docker build -t iot-lab-gateway-tests tests
-
-Then to run the tests you need to:
-
-* know the actual /dev node of your node, and the /dev/ttyON_NODENAME that corresponds, example
-
-    -v /dev/ttyACM0:/dev/ttyON_ARDUINO_ZERO
-
-* modify the tests_utils/cfg_dir to specify the conditions of the tests (board_type containing the value of the TYPE attribute in the Python class in gateway_code/open_nodes/node_nodename.py)
-
-Then, just run (modify the relevant portions)
-
-    docker run -t -v /dev/ttyACM0:/dev/ttyON_ARDUINO_ZERO -v $PWD:/home/iot-lab-gateway -v $PWD/tests_utils/cfg_dir:   /var/local/config -e IOTLAB_GATEWAY_CFG_DIR=/var/local/config --privileged iot-lab-gateway-tests tox -e integration
-
 ## Running under macOS
 
 Docker for Mac does not support adding a host device to a container (e.g. `docker run --device`). [source](https://docs.docker.com/docker-for-mac/faqs/#can-i-pass-through-a-usb-device-to-a-container)  
@@ -131,3 +109,22 @@ Build the docker image and run `docker-run` as explained above.
 
 Testing New Open Nodes using the Docker image
 =============================================
+
+This is useful when developing support for new custom nodes, in that case you want to have your node plugged on your host computer, and share it with the container. Then you also run `tox` inside that container, this will do autotesting on the communication between the gateway code and the open node (flashing the autotest firmware, verifying responses on the serial port, etc)
+
+Build the base image and the tests images
+
+    docker build -t iot-lab-gateway .
+    docker build -t iot-lab-gateway-tests tests
+
+Then to run the tests you need to:
+
+* know the actual /dev node of your node, and the /dev/ttyON_NODENAME that corresponds, example
+
+    -v /dev/ttyACM0:/dev/ttyON_ARDUINO_ZERO
+
+* modify the tests_utils/cfg_dir to specify the conditions of the tests (board_type containing the value of the TYPE attribute in the Python class in gateway_code/open_nodes/node_nodename.py)
+
+Then, just run (modify the relevant portions)
+
+    docker run -t -v /dev/ttyACM0:/dev/ttyON_ARDUINO_ZERO -v $PWD:/home/iot-lab-gateway -v $PWD/tests_utils/cfg_dir:   /var/local/config -e IOTLAB_GATEWAY_CFG_DIR=/var/local/config --privileged iot-lab-gateway-tests tox -e integration
