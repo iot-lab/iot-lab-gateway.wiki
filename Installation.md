@@ -1,11 +1,9 @@
 This document lists the dependencies that are needed to get as close as possible to the environment 
-that exists on a FIT IoT-lab gateway
+that exists on a FIT IoT-lab gateway.
 
+The recommended way to get that result, without modifying your host environement, is to use the provided docker images [https://github.com/iot-lab/iot-lab-gateway/wiki/Docker]
 
 Tested on Ubuntu 14.04 LTS.
-
-To simplify this setup, we've developed a Docker image, see `DOCKER.md`
-
 
 Dependencies
 ------------
