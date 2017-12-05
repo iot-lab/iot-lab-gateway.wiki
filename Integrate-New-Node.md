@@ -9,12 +9,12 @@ of an open-node connected to a gateway.
 
 ![Gateway and wireless sensor board (e.g. Fox node)](gateway.jpg)
 
-On the linux distribution installed on the gateway, runs a Python module providing a REST API for open-node management. The gateway can perform open-node commands like flashing a firmware or switch on his power supply. This document shows how to integrate a new open-node in the Iot-Lab platform. This integration is based on a plugin system provided by the Python module.
+The linux distribution installed on the gateway runs a Python module providing a REST API for remote open-node management. The gateway can perform open-node commands like flashing a firmware or switch on his power supply. This document shows how to implement support for a new open-node in the gateway code for the Iot-Lab platform. This integration is based on a plugin system provided by the Python module.
 
 Requirement
 ===========
 
-Your node must be powered by USB. You must have developed at least two firmwares for your node: an autotest firmware and an idle firmware (described bellow).
+Your node must be powered by USB. You must have developed at least two firmwares for your node: an autotest firmware and an idle firmware (described below).
 
 Adding a new open-node
 ======================
@@ -63,7 +63,7 @@ This section present the module architecture.
                 +-----a8.rules
 
 
-Between two plugs, the name of the device as detected by the embedded linux running on the gateway can change: for example, an unique device can be succesively detected as ttyUSB0 and then as ttyUSB1. As it is essential to have a fixed name for your device, you have to write a udev rules specific for your device. To do such a thing, you must create a file named `your_node.rules` (with `your_node` the name of your node). Using the command `udevadm`, you have to retrieve some information to identify your node such as the serial id, the vendor id or the product id. You must set a name for the device and set the right group (dialout) and the right mode (664). The convention is to name device `ttyON_NODENAME`. Bellow the example of the udev rule for the M3 node:
+Between two plugs, the name of the device as detected by the embedded linux running on the gateway can change: for example, an single device can be succesively detected as ttyUSB0 and then as ttyUSB1. As it is essential to have a fixed name for your device, you have to write a udev rules specific for your device. To do such a thing, you must create the appropriate .rules file in bin/rules.d. Using the command `udevadm`, you can retrieve some information to identify your node such as the serial id, the vendor id or the product id. You must set a name for the device and set the right group (dialout) and the right mode (664). The convention is to name device `ttyON_NODENAME`. Below is an example for the udev rule for the M3 node:
 
     SUBSYSTEM=="tty", SUBSYSTEMS=="usb", ENV{ID_SERIAL}=="IoT-LAB_M3",
     ENV{ID_USB_INTERFACE_NUM}=="01",  SYMLINK+="ttyON_M3"
@@ -90,7 +90,7 @@ to manage the expreriment.
 
 For example, if `smt32nucleo` is registered on the gateway, the class used by the gateway will be `NodeStm32nucleo`, declared in the file `gateway-code/open_node/node_stm32nucleo.py`.
 
-If the name of your class or if your file is not right formatted, an
+If the name of your class or if your file is not following that convention, an
 explicit error will be raised at the launching of the application.
 
 ### Interfacing the python code
@@ -195,22 +195,9 @@ Testing your implementation
 
 ### Unit tests
 
-When developing your implementation, you should verify that all unit tests pass on your computer by running `tox`.
+When developing your implementation, you should verify that all unit tests pass on your computer.
 
-> You need an up to date `tox` version. I recommend installing it with pip
->
->     sudo -H pip install --upgrade tox
-
-### Integration tests
-
-To run the integration/system tests directly on the board, including the autotest use the following command:
-
-    fab -f tests_utils/integration_fabfile.py python_test -H adress-of-your-node
-
-> It requires also quite up to date fabric version, I'm running `fabric 1.10.2` with `paramiko 1.15.2`
->
->     sudo -H pip install --upgrade fabric
-
+You can either install all the gateway dependencies on your local computer, see [Installation](https://github.com/iot-lab/iot-lab-gateway/wiki/Installation) or use the provided Docker images, see [Docker](https://github.com/iot-lab/iot-lab-gateway/wiki/Docker#testing-new-open-nodes-using-the-docker-image)
 
 Annexe
 ======
