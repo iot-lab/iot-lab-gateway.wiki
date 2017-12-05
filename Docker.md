@@ -94,3 +94,7 @@ Start Docker Toolbox with the Docker Quickstart Terminal, then do this additionn
         $ VBoxManage controlvm default natpf1 "serial_redirection,tcp,127.0.0.1,20000,,20000"
 
 Build the docker image and run `docker-run` as explained above.
+
+
+Testing New Open Nodes using the Docker image
+=============================================
